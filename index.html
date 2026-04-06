@@ -3,17 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Лабораторна робота №4</title>
+    <title>Лабораторна робота №5 - Розгортання</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .lab5-upgrade {
+            text-align: center;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 600px;
+            border: 2px dashed #00ffcc;
+            border-radius: 15px;
+            background: rgba(0, 255, 204, 0.05);
+        }
+        #magicButton {
+            background-color: #00ffcc;
+            color: #1a1a1a;
+            border: none;
+            padding: 12px 25px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        #magicButton:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px #00ffcc;
+        }
+    </style>
 </head>
 <body class="light-theme">
 
     <header>
-        <h1>Лабораторна робота №4</h1>
+        <h1 id="mainTitle">Лабораторна робота №5 (Deployed via Vercel)</h1>
         <button id="themeToggle">Змінити тему (День/Ніч)</button>
     </header>
 
     <main>
+        <section class="lab5-upgrade">
+            <h2 id="interactiveText">Натисніть на кнопку для перевірки зв'язку з GitHub & Vercel</h2>
+            <button id="magicButton">Активувати зміни!</button>
+        </section>
+
         <section id="comments-section">
             <h2>Коментарі користувачів</h2>
             <div id="comments-container">
@@ -37,8 +67,26 @@
     </div>
 
     <footer>
-        </footer>
+        <p>&copy; 2026 Лабораторна №5. Всі права захищено.</p>
+    </footer>
 
     <script src="script.js"></script>
+    
+    <script>
+        document.getElementById('magicButton').addEventListener('click', function() {
+            const title = document.getElementById('mainTitle');
+            const text = document.getElementById('interactiveText');
+            
+            title.style.color = "#0077ff";
+            title.style.textShadow = "2px 2px 10px rgba(0, 119, 255, 0.5)";
+            
+            text.innerHTML = "🎉 <b>Магія спрацювала!</b> Сайт оновився через GitHub Commit!";
+            text.style.color = "#00ffcc";
+            
+            this.style.display = 'none'; 
+            
+            console.log("DOM елементи успішно змінено!");
+        });
+    </script>
 </body>
 </html>
